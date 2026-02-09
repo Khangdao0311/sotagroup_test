@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+
+  api:
+    image: khangdao0311/sotagroup_test-api:latest
+    container_name: sotagroup_test-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+
+  client:
+    image: khangdao0311/sotagroup_test-client:latest
+    container_name: sotagroup_test-client
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  sotagroup_test-data:
+    image: khangdao0311/sotagroup_test-data
+    container_name: sotagroup_test-data
+    depends_on:
+      - mongodb
+    entrypoint: >
+      bash -c "
+        sleep 5 &&
+        mongorestore --host mongodb --port 27017 -u admin -p admin123 --authenticationDatabase admin --dir=/dump --drop
+      "
+
+volumes:
+  mongo-data:
