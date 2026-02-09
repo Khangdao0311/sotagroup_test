@@ -34,14 +34,14 @@ docker-compose up --build
 
 ---
 
-## 🌐 Truy cập ứng dụng
+## Truy cập ứng dụng
 
 - Frontend:  
   http://localhost:3000
 
 ---
 
-## 🐳 Các lệnh Docker hữu ích
+## Các lệnh Docker hữu ích
 
 ```bash
 docker-compose down        # Dừng toàn bộ container
@@ -49,6 +49,6 @@ docker-compose down -v     # Dừng và xóa volume (reset dữ liệu MongoDB)
 docker-compose logs -f     # Xem log realtime
 ```
 
-## 🐳 Github
+## Github
 
 - [github.com/Khangdao0311/sotagroup_test](https://github.com/Khangdao0311/sotagroup_test)
